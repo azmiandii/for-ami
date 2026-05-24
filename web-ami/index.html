@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For Ami, Sorry </title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Quicksand:wght@500;600;700&family=Pacifico&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    * { box-sizing: border-box; }
+
+    :root {
+      --bg-1: #fff5f7;
+      --bg-2: #ffe8ef;
+      --bg-3: #fff3d9;
+      --pink: #ff88a4;
+      --pink-dark: #d85d7d;
+      --rose: #ffc1cf;
+      --lilac: #f2e8ff;
+      --cream: #fffaf2;
+      --brown: #7b5a58;
+      --text: #6d5453;
+      --white-glass: rgba(255,255,255,0.72);
+      --shadow: 0 18px 45px rgba(255, 144, 172, 0.18);
+      --shadow-soft: 0 10px 24px rgba(255, 144, 172, 0.12);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--text);
+      font-family: "Nunito", sans-serif;
+      background:
+        radial-gradient(circle at 12% 14%, rgba(255, 200, 214, 0.75) 0 12%, transparent 13%),
+        radial-gradient(circle at 85% 11%, rgba(255, 240, 197, 0.72) 0 12%, transparent 13%),
+        radial-gradient(circle at 18% 88%, rgba(242, 232, 255, 0.88) 0 14%, transparent 15%),
+        linear-gradient(135deg, var(--bg-1) 0%, var(--bg-2) 45%, var(--bg-3) 100%);
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    body::before,
+    body::after {
+      content: "";
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(12px);
+      z-index: -1;
+      opacity: 0.8;
+    }
+
+    body::before {
+      width: 280px; height: 280px;
+      left: -90px; top: 15%;
+      background: rgba(255, 210, 226, 0.45);
+    }
+
+    body::after {
+      width: 240px; height: 240px;
+      right: -70px; bottom: 8%;
+      background: rgba(255, 243, 205, 0.5);
+    }
+
+    .page {
+      width: min(1100px, 92%);
+      margin: 0 auto;
+      padding: 30px 0 60px;
+      position: relative;
+    }
+
+    .hero {
+      min-height: 88vh;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      position: relative;
+    }
+
+    .hero-card {
+      width: min(860px, 100%);
+      padding: 54px 34px 42px;
+      border: 2px solid rgba(255, 255, 255, 0.72);
+      border-radius: 36px;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,0.82), rgba(255,255,255,0.58));
+      box-shadow: 0 28px 80px rgba(255, 143, 173, 0.18);
+      backdrop-filter: blur(14px);
+      position: relative;
+      animation: rise 1.05s ease both;
+      overflow: hidden;
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at top left, rgba(255, 221, 232, 0.55), transparent 35%),
+        radial-gradient(circle at bottom right, rgba(255, 244, 208, 0.45), transparent 30%);
+      pointer-events: none;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      margin-bottom: 16px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.82);
+      color: var(--pink-dark);
+      font-family: "Quicksand", sans-serif;
+      font-size: 0.85rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-weight: 700;
+      box-shadow: var(--shadow-soft);
+      position: relative;
+      z-index: 1;
+    }
+
+    h1 {
+      margin: 0;
+      color: var(--pink-dark);
+      font-family: "Pacifico", cursive;
+      font-size: clamp(3.2rem, 9vw, 6.4rem);
+      line-height: 1.05;
+      position: relative;
+      z-index: 1;
+      text-shadow: 0 10px 28px rgba(255, 136, 164, 0.16);
+    }
+
+    .subtitle {
+      width: min(700px, 100%);
+      margin: 20px auto 0;
+      color: #7a6160;
+      font-family: "Fredoka", sans-serif;
+      font-size: clamp(1.2rem, 3vw, 1.9rem);
+      line-height: 1.4;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-note {
+      width: min(650px, 100%);
+      margin: 15px auto 0;
+      color: rgba(109, 84, 83, 0.92);
+      font-size: 1rem;
+      line-height: 1.9;
+      position: relative;
+      z-index: 1;
+    }
+
+    .btn-custom {
+      margin-top: 26px;
+      border: 0;
+      border-radius: 999px;
+      padding: 14px 26px;
+      color: white;
+      font-family: "Quicksand", sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #ff92ab, #f06f91);
+      box-shadow: 0 16px 30px rgba(240, 111, 145, 0.28);
+      transition: 0.25s ease;
+      position: relative;
+      z-index: 1;
+    }
+
+    .btn-custom:hover {
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: 0 20px 36px rgba(240, 111, 145, 0.34);
+    }
+
+    .teddy-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 18px;
+      padding: 11px 18px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.82);
+      color: var(--pink-dark);
+      font-family: "Quicksand", sans-serif;
+      font-size: 0.98rem;
+      box-shadow: var(--shadow-soft);
+      position: relative;
+      z-index: 1;
+    }
+
+    .teddy-float {
+      position: absolute;
+      display: grid;
+      place-items: center;
+      width: 76px;
+      height: 76px;
+      border-radius: 24px;
+      background: rgba(255, 255, 255, 0.58);
+      backdrop-filter: blur(10px);
+      box-shadow: var(--shadow-soft);
+      font-size: 2rem;
+      animation: float 5s ease-in-out infinite;
+      user-select: none;
+      border: 1px solid rgba(255,255,255,0.58);
+    }
+
+    .teddy-1 { top: 11%; right: 12%; animation-delay: .5s; }
+    .teddy-2 { bottom: 10%; right: 8%; animation-delay: 1.6s; }
+
+    .floating-heart {
+      position: absolute;
+      opacity: 0.38;
+      color: var(--pink-dark);
+      font-size: 32px;
+      animation: float 5s ease-in-out infinite;
+      user-select: none;
+      filter: drop-shadow(0 8px 16px rgba(255, 153, 177, 0.18));
+    }
+
+    .heart-1 { top: 13%; left: 7%; animation-delay: 0s; }
+    .heart-2 { top: 24%; right: 6%; animation-delay: 1.4s; }
+    .heart-3 { bottom: 14%; left: 10%; animation-delay: 2.1s; }
+
+    .section {
+      margin: 24px 0;
+      padding: clamp(24px, 4vw, 42px);
+      border-radius: 30px;
+      border: 2px solid rgba(255, 255, 255, 0.72);
+      background: linear-gradient(180deg, rgba(255,255,255,0.78), rgba(255,255,255,0.56));
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(14px);
+      animation: fadeIn 1s ease both;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .section::before {
+      content: "✦";
+      position: absolute;
+      right: 24px;
+      top: 16px;
+      color: rgba(240, 111, 145, 0.22);
+      font-size: 2rem;
+      font-family: "Fredoka", sans-serif;
+    }
+
+    .section h2 {
+      margin-bottom: 18px;
+      color: var(--pink-dark);
+      font-family: "Fredoka", sans-serif;
+      font-size: clamp(1.9rem, 4vw, 2.9rem);
+      font-weight: 700;
+      position: relative;
+      z-index: 1;
+    }
+
+    .letter-card {
+      position: relative;
+      padding: clamp(22px, 4vw, 36px);
+      border-radius: 26px;
+      background: rgba(255, 255, 255, 0.82);
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.7);
+      overflow: hidden;
+    }
+
+    .letter-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, rgba(255, 193, 207, 0.2), transparent 35%),
+        radial-gradient(circle at top right, rgba(255, 243, 210, 0.5), transparent 32%);
+      pointer-events: none;
+    }
+
+    .letter-card p {
+      position: relative;
+      margin-bottom: 14px;
+      color: #735b59;
+      font-size: 1.02rem;
+      line-height: 2;
+      z-index: 1;
+    }
+
+    .signature {
+      position: relative;
+      margin-top: 18px;
+      color: var(--pink-dark);
+      font-family: "Pacifico", cursive;
+      font-size: 2.2rem;
+      z-index: 1;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .section-teddy {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+      color: #8b6666;
+      font-family: "Quicksand", sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      position: relative;
+      z-index: 1;
+    }
+
+    .teddy-inline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.82);
+      box-shadow: var(--shadow-soft);
+      font-size: 1.25rem;
+    }
+
+    .photo {
+      position: relative;
+      min-height: 320px;
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: 0 18px 34px rgba(255, 145, 173, 0.18);
+      background: rgba(255,255,255,0.6);
+      border: 2px solid rgba(255,255,255,0.72);
+    }
+
+    .photo img {
+      width: 100%;
+      height: 100%;
+      min-height: 320px;
+      object-fit: cover;
+      display: block;
+      transition: 0.45s ease;
+    }
+
+    .photo::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(98, 63, 72, 0.72), transparent 54%);
+    }
+
+    .photo::before {
+      content: "♡";
+      position: absolute;
+      top: 12px;
+      right: 14px;
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      z-index: 2;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.75);
+      color: var(--pink-dark);
+      font-size: 1rem;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .photo:hover img { transform: scale(1.08); }
+
+    .caption {
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: 14px;
+      z-index: 2;
+      color: #fffdfc;
+      text-align: left;
+      font-family: "Fredoka", sans-serif;
+      font-size: 1rem;
+      line-height: 1.35;
+      text-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+      background: rgba(255,255,255,0.12);
+      padding: 12px 12px;
+      border-radius: 18px;
+      backdrop-filter: blur(4px);
+    }
+
+    .promise-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 15px;
+      margin-top: 18px;
+    }
+
+    .promise {
+      padding: 20px;
+      border-radius: 24px;
+      background: rgba(255, 255, 255, 0.78);
+      text-align: left;
+      box-shadow: var(--shadow-soft);
+      border: 1px solid rgba(255,255,255,0.8);
+      position: relative;
+    }
+
+    .promise span {
+      display: inline-flex;
+      width: 42px;
+      height: 42px;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+      border-radius: 50%;
+      background: rgba(255, 193, 207, 0.36);
+      color: var(--pink-dark);
+      font-family: "Quicksand", sans-serif;
+      font-weight: 700;
+    }
+
+    .promise h3 {
+      color: var(--pink-dark);
+      font-family: "Fredoka", sans-serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .promise p {
+      margin: 0;
+      color: rgba(111, 75, 62, 0.9);
+      line-height: 1.8;
+      font-size: 0.96rem;
+    }
+
+    .closing {
+      text-align: center;
+    }
+
+    .closing p {
+      width: min(760px, 100%);
+      margin: 0 auto;
+      color: #765b5a;
+      font-family: "Fredoka", sans-serif;
+      font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+      line-height: 1.7;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 32px;
+      color: rgba(111, 75, 62, 0.82);
+      font-size: 0.95rem;
+      font-family: "Quicksand", sans-serif;
+      font-weight: 700;
+    }
+
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(24px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-18px) rotate(6deg); }
+    }
+
+    @media (max-width: 992px) {
+      .gallery, .promise-grid { grid-template-columns: repeat(2, 1fr); }
+      .teddy-1 { right: 8%; }
+      .teddy-2 { right: 4%; }
+    }
+
+    @media (max-width: 576px) {
+      .page { width: 94%; padding-top: 18px; }
+      .hero { min-height: 82vh; }
+      .hero-card { padding: 40px 22px 36px; border-radius: 26px; }
+      .gallery, .promise-grid { grid-template-columns: 1fr; }
+      .photo, .photo img { min-height: 390px; }
+      .section { border-radius: 24px; }
+      .teddy-float { width: 56px; height: 56px; border-radius: 18px; font-size: 1.55rem; }
+      .teddy-1 { top: 8%; right: 4%; }
+      .teddy-2 { bottom: 8%; right: 3%; }
+      .floating-heart { font-size: 24px; }
+      .caption { font-size: 0.95rem; }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="page">
+    <section class="hero">
+      <span class="floating-heart heart-1">❤</span>
+      <span class="floating-heart heart-2">✦</span>
+      <span class="floating-heart heart-3">♡</span>
+      <div class="teddy-float teddy-1">🧸</div>
+      <div class="teddy-float teddy-2">🧸</div>
+
+      <div class="hero-card">
+        <div class="eyebrow"> I AM SORRY MI T-T </div>
+        <h1>For Ami</h1>
+        <p class="subtitle">Maaf ya, sayang. Aku bikin halaman kecil ini bukan supaya semuanya langsung selesai, tapi supaya kamu tahu: kamu tetap berarti.</p>
+        <p class="hero-note">
+          Aku mungkin belum selalu pandai menjelaskan rasa, tapi aku ingin belajar jadi seseorang yang lebih tenang, lebih menjaga, dan lebih layak untuk kamu percaya.
+        </p>
+        <div class="teddy-badge">🧸 peluk kecil virtual buat kamu, dari aku</div>
+
+        <audio id="background-audio" loop>
+          <source src="audio/last_night_on_earth.mp3" type="audio/mp3" />
+          Browser kamu tidak mendukung audio.
+        </audio>
+
+        <button id="play-audio" class="btn-custom">Putar lagunya yaa ♡</button>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Surat Kecil Untuk Kamu</h2>
+      <div class="letter-card">
+        <p><strong>Dari: seseorang yang benar-benar menyesal dan masih peduli sama kamu</strong></p>
+        <p>
+          Aku minta maaf ya. Aku tahu mungkin kata maaf terdengar sederhana, bahkan mungkin belum cukup untuk menghapus rasa kecewa yang kamu rasakan. Tapi aku tetap ingin mengatakannya dengan sungguh-sungguh, karena aku nggak mau diam seolah-olah semuanya baik-baik saja, sementara mungkin di hati kamu ada rasa yang masih mengganjal karena aku.
+        </p>
+        <p>
+          Maaf kalau selama ini ada sikapku yang bikin kamu kecewa, capek, atau ngerasa nggak dihargai. Mungkin ada kata-kataku yang terdengar biasa bagiku, tapi ternyata menyakitkan buat kamu. Mungkin ada caraku yang menurutku benar, tapi ternyata bikin kamu merasa sendirian. Dan aku sadar, luka yang nggak sengaja dibuat tetap saja bisa terasa sakit.
+        </p>
+        <p>
+          Aku nggak mau membela diri terlalu banyak, karena yang paling penting sekarang bukan menjelaskan kenapa aku begitu, tapi mengakui bahwa aku salah karena sudah membuat kamu merasa tidak nyaman. Aku menyesal, bukan cuma karena keadaan jadi berubah, tapi karena aku tahu kamu bukan orang yang pantas diperlakukan dengan cara yang bikin hatimu berat.
+        </p>
+        <p>
+          Jujur, aku takut kalau kesalahanku membuat kamu perlahan menjauh. Aku takut kalau kamu jadi kehilangan rasa nyaman saat bicara denganku. Karena tanpa aku sadari, kehadiran kamu sudah jadi sesuatu yang berarti. Bukan cuma karena kita dekat, tapi karena kamu punya tempat sendiri dalam pikiranku, dalam hari-hariku, dan dalam rasa yang susah aku jelaskan dengan kata-kata.
+        </p>
+        <p>
+          Aku tahu maaf tidak selalu langsung memperbaiki semuanya. Aku juga tahu kamu mungkin butuh waktu untuk tenang, untuk percaya lagi, atau bahkan untuk melihat apakah aku benar-benar berubah. Dan aku nggak akan memaksa kamu untuk langsung baik-baik saja. Aku cuma berharap kamu tahu, permintaan maaf ini bukan sekadar kata-kata supaya masalah selesai, tapi bentuk penyesalanku karena aku peduli sama kamu.
+        </p>
+        <p>
+          Kalau aku bisa mengulang keadaan, aku ingin memilih kata yang lebih lembut, sikap yang lebih sabar, dan hati yang lebih peka. Tapi karena waktu nggak bisa diputar kembali, yang bisa aku lakukan sekarang adalah belajar dari kesalahan ini dan berusaha jadi seseorang yang lebih baik untuk kamu.
+        </p>
+        <p>
+          Maafin aku ya. Bukan karena aku ingin semuanya langsung kembali seperti semula, tapi karena aku benar-benar menyesal sudah membuat hati kamu nggak nyaman. Aku masih ingin tetap ada di dekat kamu, dengan cara yang lebih baik, lebih dewasa, dan lebih menghargai perasaan kamu.
+        </p>
+        <div class="signature">Maafin aku ya ♡</div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Empat Gambar Yang Punya Cerita</h2>
+      <div class="section-teddy"><span class="teddy-inline">🧸</span> ada satu benda, beberapa kenangan, dan semuanya selalu membawa aku balik ke kamu</div>
+      <div class="gallery">
+        <div class="photo">
+          <img src="images/1.jpg" alt="Barang yang bikin aku selalu ingat dia" />
+          <div class="caption">Barang ini selalu bikin aku ingat kamu, sesederhana itu tapi rasanya dekat banget.</div>
+        </div>
+
+        <div class="photo">
+          <img src="images/2.jpg" alt="Foto Ami 2" />
+          <div class="caption">Setiap kenangan tentang kamu selalu punya cara untuk datang lagi dengan lembut.</div>
+        </div>
+
+        <div class="photo">
+          <img src="images/3.jpg" alt="Foto Ami 3" />
+          <div class="caption">Ada hal-hal kecil tentang kamu yang tetap tinggal di pikiranku sampai sekarang.</div>
+        </div>
+
+        <div class="photo">
+          <img src="images/4.jpg" alt="Foto Ami 4" />
+          <div class="caption">Dan dari semua itu, aku masih ingin belajar hadir untuk kamu dengan cara yang lebih baik.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Yang Ingin Aku Perbaiki</h2>
+      <div class="promise-grid">
+        <div class="promise">
+          <span>01</span>
+          <h3>Lebih Jujur</h3>
+          <p>Aku ingin lebih terbuka, bukan cuma saat semuanya baik-baik saja, tapi juga saat ada hal yang perlu dibicarakan.</p>
+        </div>
+
+        <div class="promise">
+          <span>02</span>
+          <h3>Lebih Menjaga</h3>
+          <p>Aku ingin lebih hati-hati dalam bersikap, karena kepercayaan kamu bukan hal kecil untuk aku sia-siakan.</p>
+        </div>
+
+        <div class="promise">
+          <span>03</span>
+          <h3>Lebih Dewasa</h3>
+          <p>Aku ingin belajar memahami perasaan kamu tanpa membuat kamu merasa sendirian menghadapi semuanya.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section closing">
+      <h2>Harapan Kecilku</h2>
+      <p>
+        Semoga setelah ini, kita bisa bicara dengan hati yang lebih pelan. Aku tidak meminta semuanya langsung kembali seperti dulu. Aku hanya berharap kamu tahu bahwa aku benar-benar peduli, benar-benar menyesal, dan benar-benar ingin menjadi lebih baik.
+        maaf yaa aku gapandai meminta maaf secara online, cuma ini yang bisa aku lakuin saat ini, dan terimakasih kalau kamu udah buka ini
+      </p>
+    </section>
+
+    <footer>
+      Made with love, a tiny teddy hug, and a very soft heart for Ami. ♡
+    </footer>
+  </main>
+
+  <script>
+    const playButton = document.getElementById("play-audio");
+    const audio = document.getElementById("background-audio");
+
+    playButton.addEventListener("click", () => {
+      audio.volume = 0.06;
+      audio.play()
+        .then(() => {
+          playButton.textContent = "Lagunya sedang diputar ♡";
+        })
+        .catch(() => {
+          playButton.textContent = "Klik sekali lagi ya ♡";
+        });
+    });
+  </script>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
